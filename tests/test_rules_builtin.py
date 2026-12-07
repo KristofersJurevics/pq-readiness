@@ -9,6 +9,30 @@ from pq_readiness.rules import load_rules
 RULES = {r.id: r for r in load_rules()}
 
 CASES: list[tuple[str, str, str, str]] = [
+    (
+        "rsa-keygen",
+        "keys.php",
+        '$key = openssl_pkey_new(["private_key_type" => OPENSSL_KEYTYPE_RSA, "private_key_bits" => 2048]);',
+        '$key = openssl_pkey_new(["private_key_type" => OPENSSL_KEYTYPE_EC]);',
+    ),
+    (
+        "rsa-keygen",
+        "options.php",
+        r'"private_key_type" => \OPENSSL_KEYTYPE_RSA,',
+        "$option = OPENSSL_KEYTYPE_RSA_CUSTOM;",
+    ),
+    (
+        "ecdsa-keygen",
+        "keys.php",
+        '$ec = openssl_pkey_new(["private_key_type" => OPENSSL_KEYTYPE_EC, "curve_name" => "prime256v1"]);',
+        '$key = openssl_pkey_new(["private_key_type" => OPENSSL_KEYTYPE_X25519]);',
+    ),
+    (
+        "ecdsa-keygen",
+        "options.php",
+        r'"private_key_type" => \OPENSSL_KEYTYPE_EC,',
+        "$option = OPENSSL_KEYTYPE_EC_CUSTOM;",
+    ),
     # (rule id, file name, matching line, non-matching line)
     ("jwt-rsa", "auth.py", 'jwt.encode(p, key, algorithm="RS256")', 'algorithm="HS256"'),
     ("rsa-keygen", "keys.py", "rsa.generate_private_key(public_exponent=65537, key_size=2048)", "aes.encrypt(x)"),
