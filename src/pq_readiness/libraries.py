@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 import tomllib
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from datetime import date
 from importlib import resources
@@ -173,10 +173,10 @@ def _yarn(text: str) -> Iterator[tuple[str, str, str]]:
             yield "npm", name, version[1]
 
 
-def find_libraries(root: Path) -> list[Library]:
+def find_libraries(root: Path, *, exclude: Sequence[str] = ()) -> list[Library]:
     catalogue = known()
     found: dict[tuple[str, str, str], Library] = {}
-    for path in files(root):
+    for path in files(root, exclude=exclude):
         try:
             packages = list(_packages(path))
         except ValueError, tomllib.TOMLDecodeError, yaml.YAMLError, AttributeError:

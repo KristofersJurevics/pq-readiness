@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
@@ -138,10 +138,10 @@ def _status(runtime: str, version: str) -> tuple[str, dict[str, Any]]:
     return ("ready" if ready else "upgrade"), info
 
 
-def find_runtimes(root: Path) -> list[Runtime]:
+def find_runtimes(root: Path, *, exclude: Sequence[str] = ()) -> list[Runtime]:
     """Each runtime version the codebase pins, once per file, with whether it has ML-KEM / ML-DSA."""
     found: dict[tuple[str, str, str], Runtime] = {}
-    for path in files(root):
+    for path in files(root, exclude=exclude):
         try:
             pairs = list(_versions(path, path.read_text(errors="replace")))
         except ValueError, AttributeError:

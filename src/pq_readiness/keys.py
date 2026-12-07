@@ -10,7 +10,7 @@ from __future__ import annotations
 import base64
 import json
 import re
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -193,10 +193,10 @@ def _items(path: Path, rel: str) -> Iterator[KeyItem]:
         yield from _ssh_public(rel, data)
 
 
-def find_keys(root: Path) -> list[KeyItem]:
+def find_keys(root: Path, *, exclude: Sequence[str] = ()) -> list[KeyItem]:
     """Every key and certificate stored under root, sorted by path."""
     found: list[KeyItem] = []
-    for path in files(root, binary=True):
+    for path in files(root, binary=True, exclude=exclude):
         try:
             found += _items(path, path.relative_to(root).as_posix())
         except OSError:

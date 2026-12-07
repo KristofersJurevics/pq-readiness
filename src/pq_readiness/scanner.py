@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -20,10 +20,12 @@ class Finding:
     snippet: str
 
 
-def files(root: Path, binary: bool = False) -> Iterator[Path]:
+def files(root: Path, binary: bool = False, *, exclude: Sequence[str] = ()) -> Iterator[Path]:
     """Files under root, skipping dependency and build folders, very large files and (unless asked) binaries."""
     for path in sorted(root.rglob("*")):
         if any(part in SKIP_DIRS for part in path.relative_to(root).parts) or not path.is_file():
+            continue
+        if any(path.relative_to(root).match(pattern) for pattern in exclude):
             continue
         if path.stat().st_size > MAX_BYTES:
             continue
@@ -34,9 +36,9 @@ def files(root: Path, binary: bool = False) -> Iterator[Path]:
         yield path
 
 
-def scan(root: Path, rules: list[Rule]) -> list[Finding]:
+def scan(root: Path, rules: list[Rule], *, exclude: Sequence[str] = ()) -> list[Finding]:
     findings: list[Finding] = []
-    for path in files(root):
+    for path in files(root, exclude=exclude):
         active = [r for r in rules if r.applies_to(path)]
         if not active:
             continue
