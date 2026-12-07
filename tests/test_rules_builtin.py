@@ -10,6 +10,10 @@ RULES = {r.id: r for r in load_rules()}
 
 CASES: list[tuple[str, str, str, str]] = [
     # (rule id, file name, matching line, non-matching line)
+    ("rsa-keygen", "keys.rb", "OpenSSL::PKey::RSA.new(2048)", "OpenSSL::Cipher.new('aes-256-cbc')"),
+    ("rsa-keygen", "keys.rb", "OpenSSL::PKey::RSA.generate (2048)", "OpenSSL::PKey::RSA.generate_key(2048)"),
+    ("ecdsa-keygen", "keys.rb", "OpenSSL::PKey::EC.new('prime256v1')", "OpenSSL::PKey::EC::Group.new('prime256v1')"),
+    ("ecdsa-keygen", "keys.rb", "OpenSSL::PKey::EC.generate('prime256v1')", "OpenSSL::PKey::EC.generate_key(256)"),
     ("jwt-rsa", "auth.py", 'jwt.encode(p, key, algorithm="RS256")', 'algorithm="HS256"'),
     ("rsa-keygen", "keys.py", "rsa.generate_private_key(public_exponent=65537, key_size=2048)", "aes.encrypt(x)"),
     ("rsa-keygen", "Keys.java", 'KeyPairGenerator.getInstance("RSA")', 'KeyPairGenerator.getInstance("ML-DSA")'),

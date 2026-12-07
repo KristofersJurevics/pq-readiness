@@ -1,10 +1,12 @@
+# Ruby APIs: https://ruby.github.io/openssl/OpenSSL/PKey/RSA.html and https://ruby.github.io/openssl/OpenSSL/PKey/EC.html
 - id: rsa-keygen
   title: RSA key generation or use
   algorithm: RSA
   category: key
   severity: high
-  files: ["*.py", "*.js", "*.ts", "*.java", "*.kt", "*.cs", "*.go"]
+  files: ["*.py", "*.js", "*.ts", "*.java", "*.kt", "*.cs", "*.go", "*.rb"]
   patterns:
+    - '\bOpenSSL::PKey::RSA\.(new|generate)\s*\('
     - 'rsa\.generate_private_key\('
     - 'RSA\.generate\('
     - 'generateKeyPair(Sync)?\(\s*["'']rsa'
@@ -18,8 +20,9 @@
   algorithm: ECDSA
   category: signature
   severity: high
-  files: ["*.py", "*.js", "*.ts", "*.java", "*.kt", "*.cs", "*.go"]
+  files: ["*.py", "*.js", "*.ts", "*.java", "*.kt", "*.cs", "*.go", "*.rb"]
   patterns:
+    - '\bOpenSSL::PKey::EC\.(new|generate)\s*\('
     - 'ec\.generate_private_key\('
     - 'generateKeyPair(Sync)?\(\s*["'']ec["'']'
     - 'KeyPairGenerator\.getInstance\(\s*"EC"'
