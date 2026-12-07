@@ -101,6 +101,13 @@ Run it from anywhere and point it at the project folder:
 pq-readiness repo ~/code/my-app
 ```
 
+Use repeatable `--exclude` globs to leave out fixtures or vendored files from every scan. Patterns use
+Python `Path.match` semantics against paths relative to the scanned folder; quote them so the shell does not expand them:
+
+```sh
+pq-readiness repo ~/code/my-app --exclude "tests/fixtures/*" --exclude "vendor/*"
+```
+
 The result is printed and saved as `reports/my-app-report.md`: findings grouped by urgency (key exchange, long-lived
 keys, certificates, signatures, protocol settings), each with its fix, plus the crypto libraries from the lockfiles
 (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `uv.lock`, `poetry.lock`, `requirements*.txt`, `pom.xml`,
